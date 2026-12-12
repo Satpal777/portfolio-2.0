@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import { blog } from '@/data/links';
 import { ArrowUpRight, Calendar } from 'lucide-react';
 import articlesData from '@/data/articles.json';
 
@@ -41,13 +43,13 @@ function parseRss(xml: string): Article[] {
 
             return {
                 title: decodeEntities(pick('title')),
-                url: pick('link'),
+                url: decodeEntities(pick('link')),
                 publishedAt: pick('pubDate'),
                 excerpt: text ? `${text.slice(0, 200)}` : undefined,
-                coverImage,
+                coverImage: coverImage?.startsWith('https://cdn.hashnode.com/uploads/') ? decodeEntities(coverImage) : undefined,
             };
         })
-        .filter((a) => a.title && a.url);
+        .filter((a) => a.title && /^https?:\/\//i.test(a.url));
 }
 
 // Fetched at build time and revalidated daily, so the homepage always shows
@@ -55,7 +57,7 @@ function parseRss(xml: string): Article[] {
 // bundled snapshot if the feed is unreachable.
 async function getArticles(): Promise<Article[]> {
     try {
-        const res = await fetch(FEED_URL, { next: { revalidate: 86400 } });
+        const res = await fetch(FEED_URL, { signal: AbortSignal.timeout(5000), next: { revalidate: 86400 } });
         if (res.ok) {
             const fresh = parseRss(await res.text());
             if (fresh.length > 0) return fresh.slice(0, 5);
@@ -63,85 +65,49 @@ async function getArticles(): Promise<Article[]> {
     } catch {
         // fall through to the bundled snapshot
     }
-    return articlesData.articles as Article[];
+    return articlesData.articles;
 }
 
 export async function Articles() {
     const articles = await getArticles();
 
-    if (articles.length === 0) {
-        return (
-            <section id="articles" className="px-4 sm:px-6 py-12 sm:py-16 border-b" style={{ borderColor: 'var(--border)' }}>
-                <h2 className="text-2xl font-medium mb-8">Articles</h2>
-                <div className="text-sm opacity-70">
-                    <p className="mb-4">Check out my latest articles on my blog.</p>
-                    <a
-                        href={process.env.NEXT_PUBLIC_BLOG_URL || '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 hover:opacity-70 transition-opacity"
-                    >
-                        Visit Blog <ArrowUpRight className="w-4 h-4" />
-                    </a>
-                </div>
-            </section>
-        );
-    }
-
     return (
-        <section id="articles" className="px-4 sm:px-6 py-12 sm:py-16 border-b" style={{ borderColor: 'var(--border)' }}>
-            <h2 className="text-2xl font-medium mb-8">Articles</h2>
-            <div className="space-y-0">
-                {articles.map((article, index) => (
-                    <a
-                        key={index}
-                        href={article.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block py-6 border-b last:border-b-0 group transition-opacity hover:opacity-70"
-                        style={{ borderColor: 'var(--border)' }}
-                    >
-                        <div className="flex items-start gap-4">
-                            {article.coverImage && (
-                                <div className="flex-shrink-0 w-40 h-[90px] overflow-hidden rounded border" style={{ borderColor: 'var(--border)' }}>
-                                    <img
-                                        src={article.coverImage}
-                                        alt={article.title}
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
-                            )}
-                            <div className="flex-1 min-w-0">
-                                <div className="flex items-center gap-2 mb-2">
-                                    <h3 className="text-lg font-medium">{article.title}</h3>
-                                    <ArrowUpRight className="w-4 h-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                                </div>
-                                {article.excerpt && (
-                                    <p className="text-sm opacity-70 mb-2 line-clamp-2">{article.excerpt}</p>
-                                )}
-                                {article.publishedAt && (
-                                    <div className="flex items-center gap-1.5 text-xs opacity-50">
-                                        <Calendar className="w-3.5 h-3.5" />
-                                        {new Date(article.publishedAt).toLocaleDateString('en-US', {
-                                            year: 'numeric',
-                                            month: 'short',
-                                            day: 'numeric',
-                                        })}
-                                    </div>
-                                )}
+        <section id="articles" className="section">
+            <h2 className="section-title">Articles</h2>
+            {!articles.length && <p className="text-sm text-muted">Check out my latest articles on my blog.</p>}
+            <div className="divide-y">
+                {articles.map((article) => (
+                    <a key={article.url} href={article.url} target="_blank" rel="noopener noreferrer"
+                        className="group flex flex-col gap-4 py-6 first:pt-0 last:pb-0 sm:flex-row sm:items-start">
+                        {article.coverImage && (
+                            <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl border bg-surface sm:w-40">
+                                <Image src={article.coverImage} alt="" fill sizes="(min-width: 640px) 160px, 95vw" className="object-cover" />
                             </div>
+                        )}
+                        <div className="min-w-0 flex-1">
+                            <h3 className="mb-2 flex items-start justify-between gap-2 text-lg transition-colors group-hover:text-accent">
+                                {article.title}
+                                <ArrowUpRight className="mt-1 size-4 shrink-0 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+                            </h3>
+                            {article.excerpt && <p className="mb-2 line-clamp-2 text-sm text-muted">{article.excerpt}</p>}
+                            {Number.isFinite(Date.parse(article.publishedAt)) && (
+                                <time dateTime={new Date(article.publishedAt).toISOString()} className="flex items-center gap-1.5 text-xs text-muted">
+                                    <Calendar className="size-3.5" />
+                                    {new Date(article.publishedAt).toLocaleDateString('en-US', {
+                                        year: 'numeric',
+                                        month: 'short',
+                                        day: 'numeric',
+                                        timeZone: 'UTC',
+                                    })}
+                                </time>
+                            )}
                         </div>
                     </a>
                 ))}
             </div>
             <div className="mt-6 text-center">
-                <a
-                    href={process.env.NEXT_PUBLIC_BLOG_URL || '#'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm opacity-70 hover:opacity-100 transition-opacity inline-flex items-center gap-1"
-                >
-                    View all articles <ArrowUpRight className="w-3.5 h-3.5" />
+                <a href={blog} target="_blank" rel="noopener noreferrer" className="action">
+                    View all articles <ArrowUpRight className="size-4" />
                 </a>
             </div>
         </section>

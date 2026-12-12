@@ -1,117 +1,172 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 50px;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-pixel: var(--font-geist-pixel-square);
 }
 
 :root {
   --background: #f0f0ee;
-  --background-rgb: 240, 240, 238;
   --foreground: #171717;
   --border: #d9d9d6;
+  --surface: #fafaf9;
+  --muted: #555b5b;
+  --accent: #086c62;
   --color-teal-500: #0d9488;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --background-rgb: 10, 10, 10;
-    --foreground: #fafafa;
-    --border: #262626;
-  }
 }
 
 .dark {
   --background: #0a0a0a;
-  --background-rgb: 10, 10, 10;
   --foreground: #fafafa;
   --border: #262626;
+  --surface: #141515;
+  --muted: #ababaf;
+  --accent: #5eead4;
 }
 
-.light {
-  --background: #f0f0ee;
-  --background-rgb: 240, 240, 238;
-  --foreground: #171717;
-  --border: #d9d9d6;
-  --color-teal-500: #0d9488;
-}
+@layer base {
+  * {
+    border-color: var(--border);
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-weight: 300;
-  line-height: 1.6;
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
+  html {
+    scroll-padding-block: 4.5rem calc(5rem + env(safe-area-inset-bottom));
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 500;
-  line-height: 1.3;
-}
+  @media (width >= 48rem) {
+    html {
+      scroll-padding-bottom: 1rem;
+    }
+  }
 
-/* Geist font variables */
-:root {
-  --font-geist-mono: var(--font-geist-mono);
-  --font-geist-pixel-square: var(--font-geist-pixel-square);
-}
+  html:has(dialog:modal) {
+    overflow: hidden;
+  }
 
-/* Custom text selection */
-::selection {
-  background-color: rgba(13, 148, 136, 0.25);
-  color: var(--foreground);
-}
+  body {
+    @apply bg-background text-foreground font-sans leading-relaxed;
+  }
 
-::-moz-selection {
-  background-color: rgba(13, 148, 136, 0.25);
-  color: var(--foreground);
-}
+  h1, h2, h3, h4 {
+    @apply font-medium leading-tight tracking-tight text-balance;
+  }
 
-@media (prefers-color-scheme: dark) {
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  dialog {
+    @apply m-auto rounded-2xl border bg-surface text-foreground shadow-2xl;
+  }
+
+  dialog::backdrop {
+    @apply bg-black/65 backdrop-blur-sm;
+  }
+
   ::selection {
-    background-color: rgba(45, 212, 191, 0.25);
-    color: var(--foreground);
-  }
-
-  ::-moz-selection {
-    background-color: rgba(45, 212, 191, 0.25);
-    color: var(--foreground);
+    background: rgb(13 148 136 / 25%);
   }
 }
 
-.dark ::selection {
-  background-color: rgba(45, 212, 191, 0.25);
-  color: var(--foreground);
-}
-
-.dark ::-moz-selection {
-  background-color: rgba(45, 212, 191, 0.25);
-  color: var(--foreground);
-}
-
-.light ::selection {
-  background-color: rgba(13, 148, 136, 0.25);
-  color: var(--foreground);
-}
-
-.light ::-moz-selection {
-  background-color: rgba(13, 148, 136, 0.25);
-  color: var(--foreground);
-}
-
-/* Clip-path theme transition animation */
-@keyframes clipPathReveal {
-  0% {
-    clip-path: circle(0% at var(--theme-x, 50%) var(--theme-y, 50%));
+@layer components {
+  .page-shell {
+    @apply mx-auto min-h-screen max-w-4xl md:border-x;
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    @media (width >= 48rem) { padding-bottom: 0; }
   }
 
-  100% {
-    clip-path: circle(150% at var(--theme-x, 50%) var(--theme-y, 50%));
+  .section {
+    @apply border-b px-5 py-10 sm:px-10 sm:py-14;
+  }
+
+  .section-title {
+    @apply mb-6 flex items-center gap-3 text-2xl font-semibold sm:mb-8;
+  }
+
+  .section-title::before {
+    content: "";
+    @apply size-2 shrink-0 bg-teal-500;
+    box-shadow: 4px 4px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  .icon-button {
+    @apply inline-flex size-11 items-center justify-center rounded-lg transition-colors hover:bg-teal-500/10 hover:text-accent;
+  }
+
+  .card {
+    @apply rounded-2xl border bg-surface transition-colors hover:border-accent/60 focus-within:border-accent;
+  }
+
+  .action {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border bg-surface px-4 text-sm font-medium transition-colors hover:border-accent/60 hover:text-accent;
+  }
+
+  .catalog-action {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/25 px-4 py-2 font-mono text-xs tracking-wide uppercase transition-colors hover:bg-white/10;
+  }
+
+  .pixel-sky {
+    background-image: radial-gradient(currentColor 1px, transparent 1px);
+    background-size: 14px 14px;
+    mask-image: radial-gradient(ellipse, transparent 15%, black 90%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .hero-mark {
+    animation: pixel-in 400ms ease-out;
+  }
+
+  @keyframes pixel-in {
+    from { transform: translateY(6px) scale(.96); }
+  }
+
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: reveal 400ms ease-out;
+  }
+
+  @keyframes reveal {
+    from { clip-path: circle(0 at var(--theme-x) var(--theme-y)); }
+    to { clip-path: circle(145vmax at var(--theme-x) var(--theme-y)); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-card .project-image {
+    transform: none !important;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    animation: none !important;
+  }
+}
+
+@media (min-width: 64rem) and (min-height: 45rem) and (prefers-reduced-motion: no-preference) {
+  main:not(:has(:focus-visible)) .catalog-card {
+    position: sticky;
+    top: 4.5rem;
   }
 }

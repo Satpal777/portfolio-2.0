@@ -33,17 +33,17 @@ export const faqJsonLd = {
 
 export function FAQ() {
     return (
-        <section id="faq" className="px-4 sm:px-6 py-12 sm:py-16 border-b" style={{ borderColor: 'var(--border)' }}>
+        <section id="faq" className="section">
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
             />
-            <h2 className="text-2xl font-medium mb-8">Frequently Asked Questions</h2>
+            <h2 className="section-title">Frequently Asked Questions</h2>
             <div className="space-y-6">
                 {faqs.map((f) => (
                     <div key={f.q}>
                         <h3 className="text-base font-medium mb-2">{f.q}</h3>
-                        <p className="text-sm opacity-70 leading-relaxed">{f.a}</p>
+                        <p className="text-sm text-muted leading-relaxed">{f.a}</p>
                     </div>
                 ))}
             </div>

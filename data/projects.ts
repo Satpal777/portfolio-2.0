@@ -2,6 +2,8 @@ export interface ProjectCase {
     slug: string;
     title: string;
     tagline: string;
+    description: string;
+    color: string;
     tech: string[];
     github: string;
     githubBackend?: string;
@@ -16,11 +18,12 @@ export interface ProjectCase {
 export const projectCases: ProjectCase[] = [
     {
         slug: 'nextnews',
+        description: 'Real-time news aggregation with AI-powered summarization and personalized feeds. Integrates multiple news APIs into a single unified stream applying rapid sentiment analysis.',
+        color: '#14b8a6',
         title: 'NextNews',
         tagline: 'Real-time news aggregation with AI-powered summarization',
         tech: ['Next.js', 'NewsAPI', 'Groq', 'LLaMA', 'Tailwind CSS'],
         github: 'https://github.com/Satpal777/NextNews',
-        liveUrl: 'https://github.com/Satpal777/NextNews',
         image: '/project-nextnews.png',
         overview: [
             'NextNews is a real-time news aggregation platform that pulls stories from multiple news APIs into a single unified stream. Instead of forcing readers to skim full articles, it uses LLaMA models served through Groq to generate fast AI summaries, so a reader can scan the day\'s news in minutes.',
@@ -35,11 +38,12 @@ export const projectCases: ProjectCase[] = [
     },
     {
         slug: 'carpool',
+        description: 'Dynamic carpool web application with interactive route visualization. Uses Leaflet.js to plot, match, and visualize optimal carpool paths with custom clustering metrics.',
+        color: '#3b82f6',
         title: 'Carpool',
         tagline: 'Carpool matching with interactive route visualization',
         tech: ['AngularJS', 'Node.js', 'Express.js', 'MongoDB', 'Leaflet'],
         github: 'https://github.com/Satpal777/Carpool',
-        liveUrl: 'https://github.com/Satpal777/Carpool',
         image: '/project-carpool.png',
         overview: [
             'Carpool is a full-stack web application that matches riders and drivers travelling along similar routes. Routes are plotted and visualized on interactive Leaflet.js maps, making it easy to see where journeys overlap and which matches actually make sense geographically.',
@@ -54,11 +58,12 @@ export const projectCases: ProjectCase[] = [
     },
     {
         slug: 'aetheria',
+        description: 'Immersive cosmic data visualization platform dashboard. Visualizes simulated deep-space telemetry using orbital graphs, neon HUD overlays, and high-performance charts.',
+        color: '#8b5cf6',
         title: 'Aetheria',
         tagline: 'Immersive cosmic data visualization dashboard',
         tech: ['React', 'Three.js', 'WebGL', 'Framer Motion'],
         github: 'https://github.com/Satpal777/aetheria',
-        liveUrl: 'https://github.com/Satpal777/aetheria',
         image: '/project-aetheria.png',
         overview: [
             'Aetheria is a data visualization platform that renders simulated deep-space telemetry as an immersive, sci-fi styled dashboard. Orbital graphs, neon HUD overlays and high-performance charts turn raw telemetry into something that feels like a spacecraft control room.',
@@ -73,6 +78,8 @@ export const projectCases: ProjectCase[] = [
     },
     {
         slug: 'tiktak',
+        description: 'A delightful twist on classic Tic-Tac-Toe featuring custom character avatars and intelligent computer opponents. Play against the AI or challenge friends in this interactive web game.',
+        color: '#10b981',
         title: 'Tik-Tak',
         tagline: 'Tic-Tac-Toe with character avatars and game AI',
         tech: ['React', 'Game AI', 'CSS Grid', 'Tailwind CSS'],
@@ -92,6 +99,8 @@ export const projectCases: ProjectCase[] = [
     },
     {
         slug: 'ratiod',
+        description: 'A blazing fast real-time polling platform. Launch quick polls, collect live votes, and uncover instant insights with a modern creator toolkit.',
+        color: '#2563eb',
         title: "Ratio'd",
         tagline: 'Blazing fast real-time polling platform',
         tech: ['Next.js', 'React', 'Live Data', 'Tailwind CSS'],
@@ -111,6 +120,8 @@ export const projectCases: ProjectCase[] = [
     },
     {
         slug: 'lively',
+        description: 'A real-time location tracking platform that visualizes the live positions of connected users on an interactive map. Powered by a high-throughput event streaming architecture using Kafka and Bun.',
+        color: '#a855f7',
         title: 'Lively',
         tagline: 'Real-time location tracking on Kafka event streams',
         tech: ['React', 'Kafka', 'Bun', 'WebSockets'],
@@ -131,6 +142,8 @@ export const projectCases: ProjectCase[] = [
     },
     {
         slug: 'emitly',
+        description: 'A high-performance real-time web socket messaging platform. Connects clients with ultra-low latency data transmission through a modern developer-focused dashboard.',
+        color: '#06b6d4',
         title: 'Emitly',
         tagline: 'High-performance real-time WebSocket messaging platform',
         tech: ['React', 'Node.js', 'WebSockets', 'Tailwind CSS'],
@@ -152,6 +165,8 @@ export const projectCases: ProjectCase[] = [
     },
     {
         slug: 'aura-auth',
+        description: 'An OIDC-compliant Single Sign-On (SSO) authentication server. Designed as a secure plug-and-play identity provider to seamlessly manage user access across multiple internal applications.',
+        color: '#f59e0b',
         title: 'Aura Auth',
         tagline: 'OIDC-compliant Single Sign-On authentication server',
         tech: ['Node.js', 'OAuth 2.0', 'OIDC', 'Security'],
@@ -171,6 +186,8 @@ export const projectCases: ProjectCase[] = [
     },
     {
         slug: 'chainmoj',
+        description: 'A full-stack movie ticket booking platform. Features real-time interactive theater seat selection, automated booking workflows, and comprehensive cinema management.',
+        color: '#eab308',
         title: 'ChainMoj',
         tagline: 'Full-stack movie ticket booking platform',
         tech: ['React', 'Node.js', 'Express.js', 'MongoDB'],
@@ -191,6 +208,8 @@ export const projectCases: ProjectCase[] = [
     },
     {
         slug: 'tss',
+        description: 'Tea Simple Smart CSS (TSS) is a lightweight, intelligent CSS utility framework designed for modern web development. Installable via NPM, it comes with comprehensive developer documentation.',
+        color: '#10b981',
         title: 'TSS — Tea Simple Smart CSS',
         tagline: 'Lightweight CSS utility framework on npm',
         tech: ['CSS', 'NPM Package', 'Documentation', 'Open Source'],

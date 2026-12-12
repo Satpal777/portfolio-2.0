@@ -1,5 +1,3 @@
-'use client';
-
 import { Calendar, MapPin } from 'lucide-react';
 
 const experiences = [
@@ -38,14 +36,14 @@ const experiences = [
 
 export function Experience() {
     return (
-        <section id="experience" className="px-4 sm:px-6 py-12 sm:py-16 border-b" style={{ borderColor: 'var(--border)' }}>
-            <h2 className="text-2xl font-medium mb-8">Experience</h2>
+        <section id="experience" className="section">
+            <h2 className="section-title">Experience</h2>
             <div className="space-y-8">
                 {experiences.map((exp, idx) => (
                     <div key={idx}>
-                        <div className="mb-4">
+                        <div className="mb-6">
                             <h3 className="text-lg sm:text-xl font-medium mb-1">{exp.title}</h3>
-                            <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-sm opacity-70">
+                            <div className="flex flex-col flex-wrap sm:flex-row sm:items-center gap-2 text-sm text-muted">
                                 <span className="font-medium">{exp.company}</span>
                                 <span className="hidden sm:inline">•</span>
                                 <span className="flex items-center gap-1">
@@ -62,13 +60,13 @@ export function Experience() {
 
                         <div className="space-y-6">
                             {exp.projects.map((project, pIdx) => (
-                                <div key={pIdx} className="pl-4 border-l-2" style={{ borderColor: 'var(--border)' }}>
+                                <div key={pIdx} className="border-l-2 border-teal-500/40 pl-4 sm:pl-6">
                                     <h4 className="font-medium mb-1">{project.name}</h4>
-                                    <p className="text-sm opacity-70 mb-3 font-[family-name:var(--font-geist-mono)]">{project.tech}</p>
-                                    <ul className="space-y-2 text-sm opacity-80">
+                                    <p className="text-sm text-muted mb-3 font-mono">{project.tech}</p>
+                                    <ul className="space-y-2 text-sm leading-relaxed text-muted">
                                         {project.highlights.map((highlight, hIdx) => (
                                             <li key={hIdx} className="flex gap-2">
-                                                <span className="text-teal-500 text-xs mt-1 flex-shrink-0">✦</span>
+                                                <span aria-hidden="true" className="text-accent text-xs mt-1 flex-shrink-0">✦</span>
                                                 <span>{highlight}</span>
                                             </li>
                                         ))}

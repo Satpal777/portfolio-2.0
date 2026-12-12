@@ -1,95 +1,54 @@
-'use client';
+import { Mail, Linkedin, Github, Globe, MapPin, ArrowUpRight } from 'lucide-react';
+import { email, github, linkedin, siteUrl } from '@/data/links';
 
-import { motion } from 'framer-motion';
-import { Mail, Linkedin, Github, Globe, MapPin, ArrowRight } from 'lucide-react';
+const socials = [
+    { name: 'GitHub', url: github, icon: Github },
+    { name: 'LinkedIn', url: linkedin, icon: Linkedin },
+    { name: 'Portfolio', url: process.env.NEXT_PUBLIC_PORTFOLIO_URL || siteUrl, icon: Globe },
+];
 
 export function Contact() {
-    const socials = [
-        { name: 'GitHub', url: process.env.NEXT_PUBLIC_GITHUB_URL || '#', icon: Github },
-        { name: 'LinkedIn', url: process.env.NEXT_PUBLIC_LINKEDIN_URL || '#', icon: Linkedin },
-        { name: 'Portfolio', url: process.env.NEXT_PUBLIC_PORTFOLIO_URL || '#', icon: Globe },
-    ];
-
     return (
-        <section id="contact" className="px-4 sm:px-6 py-12 sm:py-16 md:py-24 border-b" style={{ borderColor: 'var(--border)' }}>
-            <div className="max-w-4xl mx-auto">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
-                    <motion.div
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6 }}
-                    >
-                        <div className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs font-medium mb-6"
-                            style={{ backgroundColor: 'rgba(20, 184, 166, 0.1)', color: '#14b8a6' }}>
-                            <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
-                            Available for new projects
-                        </div>
-
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-medium mb-6 leading-tight">
-                            Let's work together on your next big thing.
-                        </h2>
-
-                        <p className="opacity-70 mb-8 leading-relaxed">
-                            Interested in collaborating or just want to say hi?
-                            My inbox is always open. Whether you have a question or just want to connect,
-                            I'll try my best to get back to you!
-                        </p>
-
-                        <div className="space-y-4">
-                            <div className="flex items-center gap-3 opacity-70">
-                                <MapPin className="w-5 h-5 text-teal-500" />
-                                <span>{process.env.NEXT_PUBLIC_LOCATION}</span>
-                            </div>
-                            <div className="flex items-center gap-3 opacity-70">
-                                <Mail className="w-5 h-5 text-teal-500" />
-                                <a href={`mailto:${process.env.NEXT_PUBLIC_EMAIL}`} className="hover:text-teal-500 transition-colors">
-                                    {process.env.NEXT_PUBLIC_EMAIL}
-                                </a>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, delay: 0.2 }}
-                        className="bg-muted/30 p-8 rounded-2xl border"
-                        style={{ borderColor: 'var(--border)' }}
-                    >
-                        <h3 className="text-xl font-medium mb-8">Connect with me</h3>
-
-                        <div className="grid grid-cols-1 gap-4">
-                            {socials.map((social) => (
-                                <a
-                                    key={social.name}
-                                    href={social.url}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex items-center justify-between p-4 rounded-xl border bg-background hover:bg-muted/50 transition-all group"
-                                    style={{ borderColor: 'var(--border)' }}
-                                >
-                                    <div className="flex items-center gap-3">
-                                        <div className="p-2 rounded-lg bg-teal-500/10 text-teal-500">
-                                            <social.icon className="w-5 h-5" />
-                                        </div>
-                                        <span className="font-medium">{social.name}</span>
-                                    </div>
-                                    <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
-                                </a>
-                            ))}
-
-                            <a
-                                href={`mailto:${process.env.NEXT_PUBLIC_EMAIL}`}
-                                className="mt-4 flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-foreground text-background font-medium hover:opacity-90 transition-opacity"
-                            >
-                                Send a Message
-                                <Mail className="w-4 h-4 ml-1" />
-                            </a>
-                        </div>
-                    </motion.div>
-                </div>
+        <section id="contact" className="section grid items-start gap-8 md:grid-cols-2 md:gap-12">
+            <div>
+                <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-teal-500/10 px-3 py-1.5 text-xs font-medium text-accent">
+                    <span className="size-2 rounded-full bg-teal-500" />
+                    Available for new projects
+                </p>
+                <h2 className="mb-4 text-3xl font-semibold sm:text-4xl">
+                    Let’s work together on your next big thing.
+                </h2>
+                <p className="mb-6 text-muted">
+                    Interested in collaborating or just want to say hi?
+                    My inbox is always open. Whether you have a question or just want to connect,
+                    I’ll try my best to get back to you!
+                </p>
+                <p className="flex items-center gap-3 text-sm">
+                    <MapPin className="size-4 text-accent" />
+                    {process.env.NEXT_PUBLIC_LOCATION || 'Ahmedabad, Gujarat, India'}
+                </p>
+                {email && (
+                    <a href={`mailto:${email}`} className="mt-3 inline-flex items-center gap-3 text-sm wrap-anywhere hover:text-accent hover:underline">
+                        <Mail className="size-4 shrink-0 text-accent" />
+                        {email}
+                    </a>
+                )}
+            </div>
+            <div className="rounded-2xl border bg-surface p-5 sm:p-6">
+                <h3 className="mb-4 text-xl">Connect with me</h3>
+                {socials.map(({ name, url, icon: Icon }) => (
+                    <a key={name} href={url} target="_blank" rel="noopener noreferrer"
+                        className="group flex items-center gap-3 border-t py-4 text-sm font-medium transition-colors hover:text-accent">
+                        <Icon className="size-5 text-accent" />
+                        {name}
+                        <ArrowUpRight className="ml-auto size-4 transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5" />
+                    </a>
+                ))}
+                {email && (
+                    <a href={`mailto:${email}`} className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-foreground py-3 font-medium text-background hover:opacity-90">
+                        Send a Message <Mail className="size-4" />
+                    </a>
+                )}
             </div>
         </section>
     );

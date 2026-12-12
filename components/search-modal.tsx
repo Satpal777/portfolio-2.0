@@ -1,216 +1,168 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { certifications } from '@/data/certifications';
 import { Search, X } from 'lucide-react';
 
-interface SearchResult {
+export interface SearchResult {
     title: string;
     section: string;
     content: string;
     href: string;
 }
 
-interface SearchModalProps {
-    isOpen: boolean;
-    onClose: () => void;
-}
+const sections: SearchResult[] = [
+    {
+        title: 'About Satpalsinh Rana',
+        section: 'About',
+        content: 'Software Engineer, Ahmedabad, Gujarat, India',
+        href: '/about',
+    },
+    {
+        title: 'Experience & Work History',
+        section: 'Experience',
+        content: 'Asite Solutions, Desktop and Web Application Development, Angular, Electron.js, Node.js, RxJS',
+        href: '/#experience',
+    },
+    {
+        title: 'Technical Skills',
+        section: 'Skills',
+        content: 'JavaScript, TypeScript, Python, Angular, React.js, Next.js, RxJS, NgRx, HTML5, CSS3, Tailwind CSS, Node.js, Express.js, SQLite, MongoDB, Electron.js',
+        href: '/#skills',
+    },
+    {
+        title: 'Project catalog',
+        section: 'Projects',
+        content: 'Explore all projects and case studies',
+        href: '/projects',
+    },
+    {
+        title: 'Latest Articles',
+        section: 'Articles',
+        content: 'Blog posts on JavaScript internals and system design',
+        href: '/#articles',
+    },
+    {
+        title: 'B.E. in Information Technology',
+        section: 'Education',
+        content: 'Government Engineering College, Modasa',
+        href: '/#education',
+    },
+    ...certifications.map(({ title, issuer, description, id }) => ({
+        title,
+        section: 'Certifications',
+        content: `${issuer} · ${description}`,
+        href: `/#${id}`,
+    })),
+    {
+        title: 'Frequently Asked Questions',
+        section: 'FAQ',
+        content: 'Background, projects and availability',
+        href: '/#faq',
+    },
+    {
+        title: 'Contact & Collaboration',
+        section: 'Contact',
+        content: 'Email, LinkedIn, GitHub, open to new projects',
+        href: '/#contact',
+    },
+];
 
-export function SearchModal({ isOpen, onClose }: SearchModalProps) {
+export function SearchModal({ projects }: { projects: SearchResult[] }) {
+    const dialog = useRef<HTMLDialogElement>(null);
     const [query, setQuery] = useState('');
-    const [results, setResults] = useState<SearchResult[]>([]);
-
-    // Search index - in a real app, this would be generated from your content
-    const searchIndex: SearchResult[] = [
-        // Experience
-        {
-            title: 'Experience & Work History',
-            section: 'Experience',
-            content: 'Desktop Application Development, Web Application Development, Angular, TypeScript, C#, .NET, Asite Solutions',
-            href: '#experience',
-        },
-        // Skills
-        {
-            title: 'Frontend & UI Development',
-            section: 'Skills',
-            content: 'Angular, React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, Framer Motion',
-            href: '#experience',
-        },
-        {
-            title: 'Backend & System Architecture',
-            section: 'Skills',
-            content: 'Node.js, C#, .NET, REST APIs, PostgreSQL, Libuv, Streams, Clusters',
-            href: '#experience',
-        },
-        // Projects
-        {
-            title: 'NextNews - News Platform',
-            section: 'Projects',
-            content: 'News aggregation platform built with Next.js, TypeScript, Tailwind CSS',
-            href: '#projects',
-        },
-        {
-            title: 'Carpool - Sharing App',
-            section: 'Projects',
-            content: 'Ride-sharing application using Angular, TypeScript, Node.js',
-            href: '#projects',
-        },
-        // Education
-        {
-            title: 'B.E. in Information Technology',
-            section: 'Education',
-            content: 'Gujarat Technological University, CGPA: 8.5, IT Engineering',
-            href: '#education',
-        },
-        // Certifications
-        {
-            title: 'Namaste JavaScript Certificate',
-            section: 'Certifications',
-            content: 'Akshay Saini, JS Internals, Closures, Event Loop, Expert Concepts',
-            href: '#certifications',
-        },
-        {
-            title: 'Namaste Node.Js Certificate',
-            section: 'Certifications',
-            content: 'Akshay Saini, Scalable Backend, Libuv, Streams, Clusters, Performance',
-            href: '#certifications',
-        },
-        {
-            title: 'LeetCode 365 Days Achievement',
-            section: 'Certifications',
-            content: 'Consistency, Algorithms, Data Structures, Problem Solving Badge',
-            href: '#certifications',
-        },
-        {
-            title: 'JS Advanced Challenges Certificate',
-            section: 'Certifications',
-            content: 'LinkedIn Learning, Performance Optimization, Memory Management',
-            href: '#certifications',
-        },
-        // Contact
-        {
-            title: 'Contact - Hire & Collaborate',
-            section: 'Contact',
-            content: 'Email, LinkedIn, WhatsApp, GitHub, Open to new opportunities',
-            href: '#contact',
-        },
-    ];
+    const term = query.trim().toLowerCase();
+    const results = term ? [...sections, ...projects].filter(({ title, section, content }) =>
+        `${title} ${section} ${content}`.toLowerCase().includes(term)
+    ) : [];
 
     useEffect(() => {
-        if (query.trim()) {
-            const filtered = searchIndex.filter(
-                (item) =>
-                    item.title.toLowerCase().includes(query.toLowerCase()) ||
-                    item.content.toLowerCase().includes(query.toLowerCase()) ||
-                    item.section.toLowerCase().includes(query.toLowerCase())
-            );
-            setResults(filtered);
-        } else {
-            setResults([]);
+        function handleShortcut(event: KeyboardEvent) {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && !document.querySelector('dialog:modal')) {
+                event.preventDefault();
+                dialog.current?.showModal();
+            }
         }
-    }, [query]);
+        window.addEventListener('keydown', handleShortcut);
+        return () => window.removeEventListener('keydown', handleShortcut);
+    }, []);
 
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-            setQuery('');
-            setResults([]);
+    function navigate(event: React.KeyboardEvent<HTMLDialogElement>) {
+        if (!results.length || event.nativeEvent.isComposing) return;
+        const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('input, a'));
+        const index = items.findIndex((item) => item === event.target);
+        if (index < 0) return;
+        if (event.key === 'Enter' && index === 0) {
+            items[1].click();
         }
-    }, [isOpen]);
-
-    const handleResultClick = (href: string) => {
-        onClose();
-        // Smooth scroll to section
-        const element = document.querySelector(href);
-        if (element) {
-            element.scrollIntoView({ behavior: 'smooth' });
-        }
-    };
-
-    if (!isOpen) return null;
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        event.preventDefault();
+        const next = index + (event.key === 'ArrowDown' ? 1 : -1);
+        items[(next + items.length) % items.length].focus();
+    }
 
     return (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4">
-            {/* Backdrop */}
-            <div
-                className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-                onClick={onClose}
-            />
-
-            {/* Modal */}
-            <div
-                className="relative w-full max-w-2xl rounded-lg border shadow-2xl"
-                style={{
-                    backgroundColor: 'var(--background)',
-                    borderColor: 'var(--border)',
+        <>
+            <button
+                onClick={() => dialog.current?.showModal()}
+                className="icon-button md:mr-1 md:h-9 md:w-auto md:gap-2 md:border md:bg-surface md:px-3"
+                aria-label="Search portfolio"
+                aria-keyshortcuts="Control+k Meta+k"
+                aria-haspopup="dialog"
+            >
+                <Search className="size-[18px] md:size-4" />
+                <kbd className="hidden text-xs text-muted md:inline">Ctrl K</kbd>
+            </button>
+            <dialog
+                ref={dialog}
+                aria-label="Search portfolio"
+                className="mt-[10dvh] w-[calc(100%-2rem)] max-w-xl"
+                onKeyDown={navigate}
+                onClose={() => setQuery('')}
+                onClick={(event) => {
+                    if (event.target === event.currentTarget) event.currentTarget.close();
                 }}
             >
-                {/* Search Input */}
-                <div className="flex items-center gap-3 px-4 py-3 border-b" style={{ borderColor: 'var(--border)' }}>
-                    <Search className="w-5 h-5 opacity-50" />
+                <div className="flex items-center gap-3 border-b px-4 py-3">
+                    <Search className="size-5 text-muted" />
                     <input
                         type="text"
-                        placeholder="Search portfolio..."
+                        enterKeyHint="search"
+                        aria-label="Search portfolio"
+                        placeholder="Search portfolio…"
                         value={query}
-                        onChange={(e) => setQuery(e.target.value)}
-                        className="flex-1 bg-transparent outline-none text-base"
-                        autoFocus
+                        onChange={(event) => setQuery(event.target.value)}
+                        className="min-w-0 flex-1 rounded-sm bg-transparent p-1 text-base"
                     />
-                    <button
-                        onClick={onClose}
-                        className="p-1 hover:opacity-70 transition-opacity"
-                    >
-                        <X className="w-5 h-5" />
+                    <button className="icon-button" onClick={() => dialog.current?.close()} aria-label="Close search">
+                        <X className="size-5" />
                     </button>
                 </div>
-
-                {/* Results */}
-                <div className="max-h-96 overflow-y-auto">
-                    {query.trim() && results.length === 0 && (
-                        <div className="px-4 py-8 text-center text-sm opacity-50">
-                            No results found for "{query}"
-                        </div>
-                    )}
-
-                    {results.length > 0 && (
-                        <div className="py-2">
-                            {results.map((result, index) => (
-                                <button
-                                    key={index}
-                                    onClick={() => handleResultClick(result.href)}
-                                    className="w-full px-4 py-3 text-left hover:bg-opacity-5 hover:bg-gray-500 transition-colors border-b last:border-b-0"
-                                    style={{ borderColor: 'var(--border)' }}
-                                >
-                                    <div className="flex items-start justify-between gap-4">
-                                        <div className="flex-1 min-w-0">
-                                            <div className="font-medium mb-1">{result.title}</div>
-                                            <div className="text-sm opacity-70 truncate">
-                                                {result.content}
-                                            </div>
-                                        </div>
-                                        <div className="text-xs opacity-50 flex-shrink-0">
-                                            {result.section}
-                                        </div>
-                                    </div>
-                                </button>
-                            ))}
-                        </div>
-                    )}
-
-                    {!query.trim() && (
-                        <div className="px-4 py-8 text-center text-sm opacity-50">
-                            Start typing to search...
-                        </div>
-                    )}
+                <div className="max-h-[50dvh] overflow-y-auto">
+                    <p role="status" className={results.length ? 'sr-only' : 'px-4 py-8 text-center text-sm text-muted wrap-anywhere'}>
+                        {!term ? 'Start typing to search…' : results.length ? `${results.length} results` : `No results found for “${query}”`}
+                    </p>
+                    {results.map((result) => (
+                        <Link
+                            key={result.href}
+                            href={result.href}
+                            onClick={() => dialog.current?.close()}
+                            className="block border-b px-4 py-3 transition-colors last:border-b-0 hover:bg-teal-500/10 focus-visible:bg-teal-500/10 focus-visible:outline-offset-[-3px]"
+                        >
+                            <span className="flex items-center justify-between gap-3 font-medium">
+                                {result.title}
+                                <span className="text-xs text-accent">{result.section}</span>
+                            </span>
+                            <span className="block truncate text-sm text-muted">{result.content}</span>
+                        </Link>
+                    ))}
                 </div>
-
-                {/* Footer */}
-                <div className="px-4 py-2 border-t text-xs opacity-50 flex items-center justify-between" style={{ borderColor: 'var(--border)' }}>
-                    <span>Press ESC to close</span>
+                <div className="flex justify-between border-t px-4 py-3 text-xs text-muted">
+                    <span>Esc to close</span>
                     <span>↑↓ to navigate</span>
                 </div>
-            </div>
-        </div>
+            </dialog>
+        </>
     );
 }

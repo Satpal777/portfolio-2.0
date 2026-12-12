@@ -5,8 +5,8 @@ import { GeistPixelSquare } from "geist/font/pixel";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/theme-provider";
+import { siteUrl, github, blog, linkedin } from "@/data/links";
 
-const siteUrl = "https://www.satpal.cloud";
 const siteTitle = "Satpalsinh Rana — Software Engineer | Angular, React, Node.js";
 const siteDescription =
   "Portfolio of Satpalsinh Rana, a Software Engineer from Ahmedabad, India specializing in Angular, React, Next.js, Node.js and Electron.js. Explore projects, articles and experience.";
@@ -48,8 +48,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: siteTitle,
-    description: siteDescription,
   },
   robots: {
     index: true,
@@ -102,11 +100,7 @@ const personJsonLd = {
     "RxJS",
     "MongoDB",
   ],
-  sameAs: [
-    process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/Satpal777",
-    process.env.NEXT_PUBLIC_BLOG_URL || "https://blogs.satpal.cloud",
-    process.env.NEXT_PUBLIC_LINKEDIN_URL,
-  ].filter(Boolean),
+  sameAs: [github, blog, linkedin],
 };
 
 const websiteJsonLd = {
@@ -129,8 +123,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${GeistSans.className} ${GeistMono.variable} ${GeistPixelSquare.variable} antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <body className={`${GeistSans.variable} ${GeistMono.variable} ${GeistPixelSquare.variable} antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
@@ -139,12 +133,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange={false}
-        >
+        <ThemeProvider>
+          <a href="#main" className="sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:not-sr-only focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2">
+            Skip to content
+          </a>
           {children}
         </ThemeProvider>
         <Analytics />

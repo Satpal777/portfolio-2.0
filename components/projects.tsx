@@ -1,88 +1,59 @@
-'use client';
+import Image from 'next/image';
+import Link from 'next/link';
+import { ArrowRight, Github } from 'lucide-react';
+import { getProjectCase } from '@/data/projects';
 
-import { ArrowUpRight, Github } from 'lucide-react';
-
-const projects = [
+const featured = [
     {
-        title: 'NextNews',
+        slug: 'nextnews',
         description: 'Real-time news aggregation with AI-powered summarization using Groq and LLaMA models.',
         tech: 'Next.js, NewsAPI, Groq, LLaMA, shadcn/ui',
-        github: 'https://github.com/Satpal777/NextNews',
-        url: 'https://github.com/Satpal777/NextNews',
-        caseStudy: '/projects/nextnews',
     },
     {
-        title: 'Carpool',
+        slug: 'carpool',
         description: 'Dynamic carpool web application with route visualization using Leaflet maps.',
         tech: 'AngularJS, Node.js, Express.js, MongoDB, Leaflet',
-        github: 'https://github.com/Satpal777/Carpool',
-        url: 'https://github.com/Satpal777/Carpool',
-        caseStudy: '/projects/carpool',
     },
 ];
 
 export function Projects() {
     return (
-        <section id="projects" className="px-4 sm:px-6 py-12 sm:py-16 border-b" style={{ borderColor: 'var(--border)' }}>
-            <h2 className="text-2xl font-medium mb-8">Projects</h2>
-            <div className="space-y-0">
-                {projects.map((project, index) => (
-                    <div
-                        key={index}
-                        className="py-6 border-b last:border-b-0 group transition-all relative"
-                        style={{ borderColor: 'var(--border)' }}
-                    >
-                        <div className="flex items-start justify-between gap-4 mb-3 transition-opacity group-hover:opacity-70">
-                            <div className="flex-1">
-                                <div className="flex items-center gap-2 mb-2">
-                                    <h3 className="text-lg font-medium">{project.title}</h3>
-                                    <ArrowUpRight className="w-4 h-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                                </div>
-                                <p className="text-sm opacity-70 mb-2">{project.description}</p>
-                                <div className="flex items-center gap-3 mt-4">
-                                    <p className="text-xs opacity-50 font-[family-name:var(--font-geist-mono)] flex-1">{project.tech}</p>
-                                    <a
-                                        href={project.caseStudy}
-                                        className="relative z-10 opacity-50 hover:opacity-100 transition-opacity flex items-center gap-1.5 text-xs"
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        <span>Case Study</span>
-                                        <ArrowUpRight className="w-3.5 h-3.5" />
-                                    </a>
-                                    <a
-                                        href={project.github}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="relative z-10 opacity-50 hover:opacity-100 transition-opacity flex items-center gap-1.5 text-xs"
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        <Github className="w-3.5 h-3.5" />
-                                        <span>Code</span>
+        <section id="projects" className="section">
+            <h2 className="section-title">Projects</h2>
+            <div className="grid gap-5 sm:grid-cols-2">
+                {featured.map(({ slug, description, tech }) => {
+                    const project = getProjectCase(slug);
+                    if (!project) return null;
+                    return (
+                        <article key={slug} className="card group relative flex flex-col">
+                            <div className="relative aspect-video overflow-hidden rounded-t-2xl">
+                                <Image src={project.image} alt="" fill sizes="(min-width: 896px) 396px, (min-width: 640px) 45vw, 95vw"
+                                    className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+                            </div>
+                            <div className="flex flex-1 flex-col p-5">
+                                <h3 className="mb-2 text-xl">{project.title}</h3>
+                                <p className="mb-4 text-sm leading-relaxed text-muted">{description}</p>
+                                <p className="mb-4 font-mono text-xs leading-relaxed text-muted">{tech}</p>
+                                <div className="mt-auto flex items-center justify-between border-t pt-2 text-sm font-medium">
+                                    <Link href={`/projects/${slug}`} className="flex items-center gap-2 py-3 text-accent after:absolute after:inset-0 hover:underline">
+                                        Case study<span className="sr-only"> for {project.title}</span>
+                                        <ArrowRight className="size-4" />
+                                    </Link>
+                                    <a href={project.github} target="_blank" rel="noopener noreferrer"
+                                        className="relative flex items-center gap-2 py-3 hover:text-accent">
+                                        <Github className="size-4" />
+                                        Code<span className="sr-only"> for {project.title}</span>
                                     </a>
                                 </div>
                             </div>
-                        </div>
-
-                        {/* Stretched Link Area */}
-                        <a
-                            href={project.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="absolute inset-0 z-0"
-                        >
-                            <span className="sr-only">View {project.title}</span>
-                        </a>
-                    </div>
-                ))}
+                        </article>
+                    );
+                })}
             </div>
-
             <div className="mt-6 text-center">
-                <a
-                    href="/projects?from=portfolio"
-                    className="text-sm opacity-70 hover:opacity-100 transition-opacity inline-flex items-center gap-1"
-                >
-                    View project catalog <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                <Link href="/projects" className="action">
+                    View project catalog <ArrowRight className="size-4" />
+                </Link>
             </div>
         </section>
     );

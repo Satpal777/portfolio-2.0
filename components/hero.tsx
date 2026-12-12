@@ -1,171 +1,35 @@
-'use client';
-
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import Image from 'next/image';
+import Link from 'next/link';
 import { Mail, Linkedin, Github } from 'lucide-react';
+import { email, github, linkedin } from '@/data/links';
 
 export function Hero() {
-    const [isHovered, setIsHovered] = useState(false);
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.2,
-                delayChildren: 0.3,
-            },
-        },
-    };
-
-    const logoVariants = {
-        hidden: {
-            opacity: 0,
-            scale: 0.5,
-            rotate: -180,
-        },
-        visible: {
-            opacity: 1,
-            scale: 1,
-            rotate: 0,
-            transition: {
-                duration: 1,
-                ease: [0.6, 0.05, 0.01, 0.9] as const,
-            },
-        },
-    };
-
-    const textVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: {
-                duration: 0.6,
-                ease: [0.25, 0.1, 0.25, 1] as const, // easeOut
-            },
-        },
-    };
-
-    const contactLinks = [
-        { href: `mailto:${process.env.NEXT_PUBLIC_EMAIL}`, icon: Mail, label: 'Email' },
-        { href: process.env.NEXT_PUBLIC_LINKEDIN_URL || '#', icon: Linkedin, label: 'LinkedIn' },
-        { href: process.env.NEXT_PUBLIC_GITHUB_URL || '#', icon: Github, label: 'GitHub' },
-    ];
-
     return (
-        <section
-            className="relative flex flex-col items-center justify-center px-4 sm:px-6 py-16 sm:py-24 border-b overflow-hidden"
-            style={{ borderColor: 'var(--border)' }}
-        >
-            {/* Pixel Grid Background */}
-            <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.15 }}
-                transition={{ duration: 1.5, delay: 0.5 }}
-                className="absolute inset-0"
-                style={{
-                    backgroundImage: `radial-gradient(circle, currentColor 1px, transparent 1px)`,
-                    backgroundSize: '10px 10px',
-                }}
-            />
-
-            {/* Content */}
-            <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="relative z-10"
-            >
-                {/* Large centered logo/initials with Geist Pixel font */}
-                <div className="mb-8 text-center">
-                    <motion.div
-                        variants={logoVariants}
-                        onHoverStart={() => setIsHovered(true)}
-                        onHoverEnd={() => setIsHovered(false)}
-                        whileHover={{
-                            scale: 1.05,
-                            rotate: [0, -5, 5, -5, 0],
-                            transition: { duration: 0.5 }
-                        }}
-                        className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter font-[family-name:var(--font-geist-pixel-square)] cursor-pointer select-none relative"
-                    >
-                        <motion.span
-                            initial={false}
-                            animate={{
-                                opacity: isHovered ? 0 : 1,
-                                scale: isHovered ? 0.8 : 1,
-                            }}
-                            transition={{ duration: 0.3 }}
-                            className="inline-block"
-                        >
-                            ŘSS
-                        </motion.span>
-                        <motion.span
-                            initial={false}
-                            animate={{
-                                opacity: isHovered ? 1 : 0,
-                                scale: isHovered ? 1 : 0.8,
-                            }}
-                            transition={{ duration: 0.3 }}
-                            className="absolute inset-0 flex items-center justify-center"
-                        >
-                            <img
-                                src="/pixel-smile.svg"
-                                alt="Smiling face"
-                                className="w-30 h-30 md:w-40 md:h-40"
-                            />
-                        </motion.span>
-                    </motion.div>
-                </div>
-
-                {/* Name and Title */}
-                <div className="text-center max-w-2xl mb-6">
-                    <motion.h1
-                        variants={textVariants}
-                        className="text-3xl sm:text-4xl md:text-5xl font-medium mb-2 leading-tight"
-                    >
-                        Satpalsinh Rana
-                    </motion.h1>
-                    <motion.p
-                        variants={textVariants}
-                        className="text-xl md:text-2xl mb-6 opacity-70"
-                    >
-                        Software Engineer
-                    </motion.p>
-                </div>
-
-                {/* Contact Links */}
-                <motion.div
-                    variants={containerVariants}
-                    className="flex flex-wrap items-center justify-center gap-4 text-sm opacity-70"
-                >
-                    {contactLinks.map((link, index) => {
-                        const Icon = link.icon;
-                        return (
-                            <motion.div
-                                key={link.href}
-                                variants={textVariants}
-                                className="flex items-center gap-1.5"
-                            >
-                                {index > 0 && (
-                                    <span className="hidden sm:inline mr-2.5">•</span>
-                                )}
-                                <motion.a
-                                    href={link.href}
-                                    target={link.href.startsWith('http') ? '_blank' : undefined}
-                                    rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                                    className="flex items-center gap-1.5 hover:opacity-100 transition-opacity"
-                                    whileHover={{ scale: 1.1, y: -2 }}
-                                    whileTap={{ scale: 0.95 }}
-                                >
-                                    <Icon className="w-4 h-4" />
-                                    <span className="hidden sm:inline">{link.label}</span>
-                                </motion.a>
-                            </motion.div>
-                        );
-                    })}
-                </motion.div>
-            </motion.div>
+        <section className="relative isolate overflow-hidden border-b px-4 py-14 text-center sm:py-20">
+            <div aria-hidden="true" className="pixel-sky absolute inset-0 -z-10 opacity-15" />
+            <svg aria-hidden="true" viewBox="0 0 128 20" preserveAspectRatio="none" shapeRendering="crispEdges"
+                className="absolute inset-x-0 bottom-0 -z-10 h-20 w-full fill-current text-teal-600 sm:h-32 dark:text-teal-400">
+                <path opacity=".10" d="M0 4h4V2h5v2h3v2h2v2h3v2h6V9h5v2h3v2h4v2h8v2h12v1h22v-2h7v-2h6v-2h4V9h4V7h4V5h5v2h3v2h6V7h4V4h5V2h3v18H0Z" />
+                <path opacity=".16" d="M0 8h6v2h4v2h6v2h5v2h9v1h7v1h9v1h42v-1h6v-2h4v-2h7v-2h8v-1h5V9h5V7h5v13H0Z" />
+                <path opacity=".28" d="M0 13h4v1h4v2h5v1h8v1h5v1h9v1H0ZM128 12h-4v2h-4v1h-6v2h-6v1h-5v1h-6v1h31Z" />
+            </svg>
+            <Link href="/about" aria-label="About Satpalsinh Rana"
+                className="hero-mark group relative mb-5 inline-block font-pixel text-7xl leading-none tracking-tighter sm:text-8xl">
+                <span aria-hidden="true" className="block transition-opacity group-hover:opacity-0 group-focus-visible:opacity-0">ŘSS</span>
+                <Image src="/pixel-smile.svg" alt="" width={160} height={160}
+                    className="absolute top-1/2 left-1/2 size-36 -translate-1/2 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 sm:size-44" />
+            </Link>
+            <h1 className="text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">Satpalsinh Rana</h1>
+            <p className="mt-2 text-lg text-muted sm:text-xl">Software Engineer</p>
+            <div className="mt-7 flex flex-wrap justify-center gap-2 sm:gap-3">
+                {email && <a href={`mailto:${email}`} className="action"><Mail className="size-4" />Email</a>}
+                <a href={linkedin} target="_blank" rel="noopener noreferrer" className="action">
+                    <Linkedin className="size-4" />LinkedIn
+                </a>
+                <a href={github} target="_blank" rel="noopener noreferrer" className="action">
+                    <Github className="size-4" />GitHub
+                </a>
+            </div>
         </section>
     );
 }
