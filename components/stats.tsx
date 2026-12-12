@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { Briefcase, Code2, FolderGit2, Award, PenLine } from 'lucide-react';
 
 interface Stat {
@@ -19,10 +19,11 @@ const staticStats: Stat[] = [
 ];
 
 function AnimatedCounter({ value, suffix, isInView }: { value: number; suffix: string; isInView: boolean }) {
-    const [count, setCount] = useState(0);
+    const [count, setCount] = useState(value);
+    const reduceMotion = useReducedMotion();
 
     useEffect(() => {
-        if (!isInView) return;
+        if (!isInView || reduceMotion) return;
 
         let start = 0;
         const duration = 1500;
@@ -39,11 +40,11 @@ function AnimatedCounter({ value, suffix, isInView }: { value: number; suffix: s
         }, 16);
 
         return () => clearInterval(timer);
-    }, [isInView, value]);
+    }, [isInView, value, reduceMotion]);
 
     return (
         <span className="tabular-nums">
-            {count}{suffix}
+            {reduceMotion ? value : count}{suffix}
         </span>
     );
 }

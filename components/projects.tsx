@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowUpRight, Github } from 'lucide-react';
+import Link from 'next/link';
 
 const projects = [
     {
@@ -41,14 +42,14 @@ export function Projects() {
                                 <p className="text-sm opacity-70 mb-2">{project.description}</p>
                                 <div className="flex items-center gap-3 mt-4">
                                     <p className="text-xs opacity-50 font-[family-name:var(--font-geist-mono)] flex-1">{project.tech}</p>
-                                    <a
+                                    <Link
                                         href={project.caseStudy}
                                         className="relative z-10 opacity-50 hover:opacity-100 transition-opacity flex items-center gap-1.5 text-xs"
                                         onClick={(e) => e.stopPropagation()}
                                     >
                                         <span>Case Study</span>
                                         <ArrowUpRight className="w-3.5 h-3.5" />
-                                    </a>
+                                    </Link>
                                     <a
                                         href={project.github}
                                         target="_blank"
@@ -77,12 +78,12 @@ export function Projects() {
             </div>
 
             <div className="mt-6 text-center">
-                <a
+                <Link
                     href="/projects?from=portfolio"
                     className="text-sm opacity-70 hover:opacity-100 transition-opacity inline-flex items-center gap-1"
                 >
                     View project catalog <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                </Link>
             </div>
         </section>
     );

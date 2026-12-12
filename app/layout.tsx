@@ -76,6 +76,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Satpalsinh Rana",
   url: siteUrl,
+  image: `${siteUrl}/opengraph-image`,
   jobTitle: "Software Engineer",
   worksFor: {
     "@type": "Organization",
@@ -106,6 +107,7 @@ const personJsonLd = {
     process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/Satpal777",
     process.env.NEXT_PUBLIC_BLOG_URL || "https://blogs.satpal.cloud",
     process.env.NEXT_PUBLIC_LINKEDIN_URL,
+    "https://unsplash.com/@satpalsinh",
   ].filter(Boolean),
 };
 

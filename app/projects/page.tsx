@@ -301,6 +301,14 @@ function StackedCard({ project, index }: { project: Project, index: number }) {
                                 )}
                             </a>
                         </Magnetic>
+                        <Magnetic className="w-full sm:w-auto">
+                            <Link
+                                href={`/projects/${project.id}`}
+                                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full border border-white/20 text-white font-mono text-xs sm:text-sm uppercase tracking-wide sm:tracking-widest font-bold hover:bg-white/10 transition-colors whitespace-nowrap"
+                            >
+                                Case Study
+                            </Link>
+                        </Magnetic>
                         {project.videoUrl && (
                             <Magnetic className="w-full sm:w-auto">
                                 <a
