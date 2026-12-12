@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Search, X } from 'lucide-react';
 
 interface SearchResult {
@@ -16,11 +17,18 @@ interface SearchModalProps {
 }
 
 export function SearchModal({ isOpen, onClose }: SearchModalProps) {
+    const router = useRouter();
     const [query, setQuery] = useState('');
     const [results, setResults] = useState<SearchResult[]>([]);
 
     // Search index - in a real app, this would be generated from your content
     const searchIndex: SearchResult[] = [
+        {
+            title: 'About Satpalsinh Rana',
+            section: 'About',
+            content: 'Software Engineer in Ahmedabad, India building real-time systems, web applications and desktop apps with Angular, React, Node.js and Electron.js.',
+            href: '/about',
+        },
         // Experience
         {
             title: 'Experience & Work History',
@@ -121,6 +129,10 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
     const handleResultClick = (href: string) => {
         onClose();
+        if (href.startsWith('/')) {
+            router.push(href);
+            return;
+        }
         // Smooth scroll to section
         const element = document.querySelector(href);
         if (element) {
@@ -176,10 +188,15 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     {results.length > 0 && (
                         <div className="py-2">
                             {results.map((result, index) => (
-                                <button
+                                <a
                                     key={index}
-                                    onClick={() => handleResultClick(result.href)}
-                                    className="w-full px-4 py-3 text-left hover:bg-opacity-5 hover:bg-gray-500 transition-colors border-b last:border-b-0"
+                                    href={result.href}
+                                    onClick={(event) => {
+                                        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                                        event.preventDefault();
+                                        handleResultClick(result.href);
+                                    }}
+                                    className="block w-full px-4 py-3 text-left hover:bg-opacity-5 hover:bg-gray-500 transition-colors border-b last:border-b-0"
                                     style={{ borderColor: 'var(--border)' }}
                                 >
                                     <div className="flex items-start justify-between gap-4">
@@ -193,7 +210,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                                             {result.section}
                                         </div>
                                     </div>
-                                </button>
+                                </a>
                             ))}
                         </div>
                     )}

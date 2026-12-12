@@ -5,17 +5,23 @@ import { Footer } from '@/components/footer';
 
 const siteUrl = 'https://www.satpal.cloud';
 
-export const metadata: Metadata = {
+const social = {
     title: 'About Satpalsinh Rana — Software Engineer',
+    description:
+        'Software Engineer from Ahmedabad building real-time systems and desktop applications with Angular, React, Node.js and Electron.js.',
+    images: ['/opengraph-image'],
+};
+
+export const metadata: Metadata = {
+    title: 'About — Software Engineer',
     description:
         'About Satpalsinh Rana, a Software Engineer from Ahmedabad, India building real-time systems and cross-platform desktop apps with Angular, React, Node.js and Electron.js.',
     alternates: { canonical: '/about' },
     openGraph: {
-        title: 'About Satpalsinh Rana — Software Engineer',
-        description:
-            'Software Engineer from Ahmedabad building real-time systems and desktop applications with Angular, React, Node.js and Electron.js.',
+        ...social,
         url: '/about',
     },
+    twitter: { card: 'summary_large_image', ...social },
 };
 
 const profileJsonLd = {

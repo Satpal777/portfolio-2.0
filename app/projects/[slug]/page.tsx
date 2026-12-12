@@ -22,19 +22,19 @@ export async function generateMetadata({
     const project = getProjectCase(slug);
     if (!project) return {};
 
-    const title = `${project.title} — Case Study`;
+    const title = `${project.title} — Case Study | Satpalsinh Rana`;
     const description = `${project.tagline}. Built by Satpalsinh Rana with ${project.tech.slice(0, 4).join(', ')}. Architecture, highlights and source code.`;
+    const social = { title, description, images: [project.image] };
 
     return {
-        title,
+        title: { absolute: title },
         description,
         alternates: { canonical: `/projects/${project.slug}` },
         openGraph: {
-            title: `${title} | Satpalsinh Rana`,
-            description,
+            ...social,
             url: `/projects/${project.slug}`,
-            images: [{ url: project.image }],
         },
+        twitter: { card: 'summary_large_image', ...social },
     };
 }
 

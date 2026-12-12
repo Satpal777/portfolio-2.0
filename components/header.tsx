@@ -145,7 +145,7 @@ export function Header() {
                             pointerEvents: showLogo ? 'auto' : 'none',
                         }}
                     >
-                        <a href={isSubpage ? "/" : "#"} className="hover:opacity-70 transition-opacity">
+                        <a href="/" className="hover:opacity-70 transition-opacity">
                             ŘSS
                         </a>
                     </motion.div>
@@ -245,7 +245,7 @@ export function Header() {
                 }}
             >
                 <a
-                    href={isSubpage ? "/" : "#"}
+                    href="/"
                     className="text-xl font-bold tracking-tighter font-[family-name:var(--font-geist-pixel-square)] hover:opacity-70 transition-opacity"
                 >
                     ŘSS
