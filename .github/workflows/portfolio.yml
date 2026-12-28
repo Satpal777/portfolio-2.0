@@ -1,0 +1,90 @@
+name: Portfolio checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  codeql:
+    name: CodeQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@1ae25a2e63a270ed588caaa7e9f2d4e9e29179c2 # v4
+        with:
+          languages: javascript-typescript
+          build-mode: none
+      - uses: github/codeql-action/analyze@1ae25a2e63a270ed588caaa7e9f2d4e9e29179c2 # v4
+
+  validate:
+    name: Audit, build and smoke tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.5.0
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun audit
+      - run: bun run build
+      - name: Check production routes
+        run: |
+          node_modules/.bin/next start -H 127.0.0.1 -p 3018 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          for route in / /about /projects; do
+            status=$(curl -fsS --max-time 15 --retry 8 --retry-connrefused --retry-delay 1 \
+              -o /dev/null -w '%{http_code}' "http://127.0.0.1:3018$route")
+            echo "$route returned $status"
+            test "$status" = 200
+          done
+      - name: Lighthouse homepage report (advisory)
+        continue-on-error: true
+        run: |
+          node_modules/.bin/next start -H 127.0.0.1 -p 3019 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl -fsS --retry 8 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:3019/
+          npx --yes lighthouse@13.9.1 http://127.0.0.1:3019/ --quiet \
+            --chrome-flags="--headless" --output=json --output-path="$RUNNER_TEMP/results.json"
+          node <<'JS' >> "$GITHUB_STEP_SUMMARY"
+          const report = require(process.env.RUNNER_TEMP + '/results.json');
+          console.log('### Lighthouse · local production build');
+          for (const {title, score} of Object.values(report.categories)) {
+            console.log('- %s — %s', title, score == null ? 'Unavailable' : Math.round(score * 100));
+          }
+          JS
+      # Keep the TS 6 compatibility workaround after all production checks.
+      - name: ESLint baseline (advisory)
+        continue-on-error: true
+        run: |
+          bun add --dev --ignore-scripts --no-save typescript@6.0.3
+          bun run lint
