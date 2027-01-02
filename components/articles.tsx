@@ -9,7 +9,7 @@ interface Article {
     coverImage?: string;
 }
 
-const FEED_URL = process.env.RSS_FEED_URL || 'https://blogs.satpal.cloud/rss.xml';
+const FEED_URL = process.env.RSS_FEED_URL || 'https://satpalsinhrana.hashnode.dev/rss.xml';
 
 function decodeEntities(s: string): string {
     return s
