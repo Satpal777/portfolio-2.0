@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 
-const siteUrl = 'https://www.satpal.cloud';
+const siteUrl = 'https://satpal.io';
 
 const social = {
     title: 'About Satpalsinh Rana — Software Engineer',

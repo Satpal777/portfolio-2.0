@@ -6,7 +6,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/theme-provider";
 
-const siteUrl = "https://www.satpal.cloud";
+const siteUrl = "https://satpal.io";
 const siteTitle = "Satpalsinh Rana — Software Engineer | Angular, React, Node.js";
 const siteDescription =
   "Portfolio of Satpalsinh Rana, a Software Engineer from Ahmedabad, India specializing in Angular, React, Next.js, Node.js and Electron.js. Explore projects, articles and experience.";
@@ -115,7 +115,7 @@ const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "Satpalsinh Rana",
-  alternateName: ["Satpal Rana Portfolio", "satpal.cloud"],
+  alternateName: ["Satpal Rana Portfolio", "satpal.io"],
   url: siteUrl,
   description: siteDescription,
   author: {

@@ -9,11 +9,11 @@ const faqs = [
     },
     {
         q: 'What kind of projects has he built?',
-        a: 'His projects include real-time systems such as Lively (Kafka-based location tracking) and Emitly (WebSocket messaging), an OIDC Single Sign-On server called Aura Auth, an AI-powered news aggregator called NextNews, and an open-source CSS framework published on npm. See the full catalog at satpal.cloud/projects.',
+        a: 'His projects include real-time systems such as Lively (Kafka-based location tracking) and Emitly (WebSocket messaging), an OIDC Single Sign-On server called Aura Auth, an AI-powered news aggregator called NextNews, and an open-source CSS framework published on npm. See the full catalog at satpal.io/projects.',
     },
     {
         q: 'Is Satpalsinh Rana available for work?',
-        a: 'Yes. He is open to collaboration and new projects. The fastest way to reach him is through the contact section of his portfolio at satpal.cloud, or via LinkedIn and GitHub.',
+        a: 'Yes. He is open to collaboration and new projects. The fastest way to reach him is through the contact section of his portfolio at satpal.io, or via LinkedIn and GitHub.',
     },
     {
         q: 'Where is Satpalsinh Rana based?',

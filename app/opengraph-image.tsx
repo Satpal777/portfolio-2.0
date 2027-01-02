@@ -68,7 +68,7 @@ export default function OpenGraphImage() {
             marginTop: '56px',
           }}
         >
-          www.satpal.cloud
+          satpal.io
         </div>
       </div>
     ),
