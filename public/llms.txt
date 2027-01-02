@@ -20,7 +20,7 @@
 - [Portfolio home](https://satpal.io): overview, experience, skills, and contact
 - [About](https://satpal.io/about): full biography and background
 - [Projects](https://satpal.io/projects): full project catalog
-- [Blog](https://blogs.satpal.cloud): articles on JavaScript internals, system design, and engineering
+- [Blog](https://blogs.satpal.io): articles on JavaScript internals, system design, and engineering
 
 ## Selected projects (case studies)
 
@@ -38,6 +38,6 @@
 ## Contact and profiles
 
 - Portfolio: https://satpal.io
-- Blog: https://blogs.satpal.cloud
+- Blog: https://blogs.satpal.io
 - GitHub: https://github.com/Satpal777
 - LinkedIn: https://www.linkedin.com/in/satpalsinhrana/

@@ -99,7 +99,7 @@ export default function AboutPage() {
                                 open-source CSS framework published on npm
                             </Link>
                             . I also write about JavaScript internals and system design on{' '}
-                            <a href="https://blogs.satpal.cloud" target="_blank" rel="noopener noreferrer" className="text-teal-500 hover:opacity-70 transition-opacity">
+                            <a href="https://blogs.satpal.io" target="_blank" rel="noopener noreferrer" className="text-teal-500 hover:opacity-70 transition-opacity">
                                 my blog
                             </a>
                             .
