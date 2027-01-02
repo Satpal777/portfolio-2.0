@@ -7,7 +7,7 @@ import { projectCases, getProjectCase } from '@/data/projects';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 
-const siteUrl = 'https://www.satpal.cloud';
+const siteUrl = 'https://satpal.io';
 
 export function generateStaticParams() {
     return projectCases.map((p) => ({ slug: p.slug }));

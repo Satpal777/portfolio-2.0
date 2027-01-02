@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { projectCases } from '@/data/projects';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://www.satpal.cloud';
+  const base = 'https://satpal.io';
 
   const projectPages: MetadataRoute.Sitemap = projectCases.map((p) => ({
     url: `${base}/projects/${p.slug}`,

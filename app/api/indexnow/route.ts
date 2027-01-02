@@ -7,7 +7,7 @@ import { projectCases } from '@/data/projects';
 
 export const dynamic = 'force-dynamic';
 
-const HOST = 'www.satpal.cloud';
+const HOST = 'satpal.io';
 const KEY = 'b4c882a346938dbd5ea305817625b8e0';
 const URLS = [
   `https://${HOST}/`,

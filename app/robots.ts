@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/api/',
     },
-    sitemap: 'https://www.satpal.cloud/sitemap.xml',
+    sitemap: 'https://satpal.io/sitemap.xml',
   };
 }
