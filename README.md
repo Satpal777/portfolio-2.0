@@ -85,7 +85,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 Create a `.env.local` file in the project root:
 
 ```env
-RSS_FEED_URL=https://blogs.satpal.cloud/rss.xml
+RSS_FEED_URL=https://satpalsinhrana.hashnode.dev/rss.xml
 NEXT_PUBLIC_GITHUB_URL=https://github.com/Satpal777
 ```
 
